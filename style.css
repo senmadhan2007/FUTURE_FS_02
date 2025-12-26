@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+  background: #0b1220;
+  animation: slideDown 0.8s ease;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  animation: glow 2s infinite alternate;
+}
+
+header input {
+  padding: 10px;
+  width: 60%;
+  border-radius: 6px;
+  border: none;
+}
+
+header button {
+  padding: 10px 18px;
+  background: #22c55e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* CATEGORY */
+.categories {
+  text-align: center;
+  padding: 15px;
+}
+
+.categories button {
+  margin: 5px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  background: #38bdf8;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.categories button:hover {
+  transform: translateY(-3px);
+}
+
+/* PRODUCTS */
+#productList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 25px;
+  padding: 25px;
+}
+
+.product {
+  background: white;
+  color: black;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  animation: popFade 0.6s ease;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  transition: transform 0.4s;
+}
+
+.product:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.product img {
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.product button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  animation: pulse 2s infinite;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  animation: bounce 0.5s;
+}
+
+/* MODALS */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+}
+
+.modal-content {
+  background: white;
+  color: black;
+  width: 340px;
+  margin: 70px auto;
+  padding: 20px;
+  border-radius: 12px;
+  animation: slideUp 0.6s ease;
+}
+
+.modal-content.wide {
+  width: 420px;
+}
+
+/* CART */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* FORM */
+form input, form select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+/* BUTTONS */
+.checkout-btn {
+  width: 100%;
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  margin-top: 10px;
+}
+
+.close-btn {
+  width: 100%;
+  padding: 8px;
+  background: crimson;
+  color: white;
+  border: none;
+  margin-top: 8px;
+}
+
+/* ANIMATIONS */
+@keyframes slideDown {
+  from { transform: translateY(-60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popFade {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(80px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #22c55e; }
+  to { text-shadow: 0 0 25px #22c55e; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(22,163,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+}
+
+@keyframes bounce {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NovaMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>NovaMart</h1>
+  <p class="tagline">Smart Online Shopping Experience</p>
+
+  <input type="text" id="search" placeholder="Search products">
+  <button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="categories">
+  <button onclick="filterCategory('All')">All</button>
+  <button onclick="filterCategory('Electronics')">Electronics</button>
+  <button onclick="filterCategory('Fashion')">Fashion</button>
+  <button onclick="filterCategory('Accessories')">Accessories</button>
+  <button onclick="filterCategory('Stationery')">Stationery</button>
+  <button onclick="filterCategory('Home')">Home</button>
+</div>
+
+<main id="productList"></main>
+
+<!-- CART -->
+<div id="cartModal" class="modal">
+  <div class="modal-content wide">
+    <h2>Your Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-summary">
+      <h3>Total: ₹<span id="totalPrice">0</span></h3>
+      <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+      <button class="close-btn" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content">
+    <h2>Checkout</h2>
+
+    <form id="checkoutForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="text" id="address" placeholder="Delivery Address" required>
+
+      <select id="payment">
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Credit / Debit Card</option>
+      </select>
+
+      <button type="submit" class="checkout-btn">Place Order</button>
+      <button type="button" class="close-btn" onclick="closeCheckout()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
